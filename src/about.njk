@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+title: About
+description: "Zawar is a full-stack developer in Lahore who designs and builds web apps, mobile apps, offline tools and AI features, end to end."
+bodyClass: page-about
+permalink: /about/
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="page-hero about-hero wrap">
+  <div class="about-hero-copy">
+    <p class="label"><span class="dot" aria-hidden="true"></span>About</p>
+    <h1 class="display" data-rise>Hi, I’m <span class="stk stk-blue" style="--r:-3deg">{{ site.name }}</span>.</h1>
+    <p class="lead">I’m a {{ site.role | lower }} in {{ site.city }}. I like taking an idea all the way: a short written plan, a database that keeps people’s data safe, an interface that feels obvious, and a deploy that just works.</p>
+  </div>
+  <div class="monogram" aria-hidden="true" data-idcard>
+    <span class="mono-letter">{{ site.name | first | upper }}</span>
+    {% doodle "circle", "mono-ring" %}
+    {% doodle "sparkles", "mono-spark" %}
+    <span class="mono-tag t1">builds</span>
+    <span class="mono-tag t2">ships</span>
+    <span class="mono-tag t3">explains</span>
+  </div>
+</section>
+
+<section class="wrap about-story">
+  <div class="story-col">
+    <p class="story-big" data-fill>I like building for real people with small, stubborn problems. A shopkeeper who can’t count on the internet. A school buried in registers and fee slips. Someone who keeps forgetting to water the tulsi on the balcony.</p>
+  </div>
+  <div class="story-col story-small">
+    <p>So far that has meant a multi-tenant school platform with its own Android app, a fully offline point-of-sale for Windows, a plant care app with an AI assistant and a walkable 3D home, a marketplace for local services, and the website for KeyKraft.</p>
+    <p>I work across the whole stack. On the front end that’s React, Next.js and a lot of careful CSS and GSAP. Underneath it’s Node.js, PostgreSQL, Prisma and Supabase, plus Java and SQLite when software has to live on a shop’s own computer.</p>
+    <p>I’m open to freelance projects and to a full-time role on a team that cares about building things properly.</p>
+    <div class="btn-row">
+      <a class="btn btn-blue" href="/contact" data-magnet><span>Get in touch</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
+      {%- if site.cv %}<a class="btn btn-ghost" href="{{ site.cv }}" target="_blank" rel="noopener">{{ icon('doc') }}<span>Download my CV</span></a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap principles">
+  <div class="sec-head">
+    <p class="label"><span class="dot" aria-hidden="true"></span>How I work</p>
+    <h2 class="h2" data-rise>A few <span class="u-word">habits{% doodle "underline", "u-doodle" %}</span></h2>
+  </div>
+  <ul class="pr-grid" role="list">
+    <li class="pr" style="--r:-1.5deg">{% doodle "loop", "", false %}<h3 class="h4">Plan first, then build</h3><p>A short spec and a plan before the code. Open questions get written down with a sensible default, so nobody waits on me.</p></li>
+    <li class="pr" style="--r:1.2deg">{% doodle "brackets", "", false %}<h3 class="h4">Security isn’t a phase</h3><p>Row-level security, scoped sessions, rate limits and safe exports go in from the first commit.</p></li>
+    <li class="pr" style="--r:-.8deg">{% doodle "cloud", "", false %}<h3 class="h4">Assume the internet is flaky</h3><p>Offline registers, local databases and daily backups. Software should keep working when the signal doesn’t.</p></li>
+    <li class="pr" style="--r:1.6deg">{% doodle "heart", "", false %}<h3 class="h4">Plain words, nice details</h3><p>Clear labels, readable contrast, reduced-motion support, and a few doodles to make people smile.</p></li>
+  </ul>
+</section>
+
+{% include "partials/toolbox.njk" %}

@@ -1,0 +1,23 @@
+{%- set toolbox = [
+  { g: 'Frontend', icon: 'browser', items: ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Eleventy', 'GSAP', 'Lenis'] },
+  { g: 'Backend & data', icon: 'brackets', items: ['Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'PostGIS', 'Redis', 'Supabase', 'Firebase', 'SQLite'] },
+  { g: 'Mobile & desktop', icon: 'phone', items: ['React Native', 'Expo', 'Android', 'Java', 'PWA'] },
+  { g: 'AI', icon: 'sparkle', items: ['Claude API', 'Anthropic SDK', 'Streaming chat', 'AI coding agents'] },
+  { g: 'Shipping', icon: 'bolt', items: ['Vercel', 'Docker', 'GitHub Actions', 'Sentry', 'Inno Setup'] }
+] -%}
+<section class="toolbox" id="toolbox">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="dot" aria-hidden="true"></span>Toolbox</p>
+      <h2 class="h2" data-rise>What I build <span class="stk stk-sky" style="--r:2deg">with</span></h2>
+    </div>
+    <div class="tb-grid">
+      {%- for t in toolbox %}
+      <div class="tb-group">
+        <h3 class="tb-name">{% doodle t.icon, "", false %}<span>{{ t.g }}</span></h3>
+        <ul class="tb-chips" role="list">{% for i in t.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

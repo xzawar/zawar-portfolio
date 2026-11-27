@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+title: Work
+description: "Projects by Zawar, a full-stack developer: a school management SaaS, an offline point-of-sale, a plant care app with AI, an agency website and more."
+bodyClass: page-work
+permalink: /work/
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/art.njk" import art -%}
+{%- set more = [
+  { t: 'SmartBilling PWA', d: 'An installable billing web app that works offline, with home-screen install on Android, iOS and desktop.', u: 'https://github.com/xzawar/smartbilling' },
+  { t: 'Checkers', d: 'A two-player checkers game, with timers, profiles and match stats on the roadmap.', u: 'https://github.com/xzawar/CHECKERS' },
+  { t: 'Rock, Paper, Scissors', d: 'A rock, paper, scissors game, built as a final project.', u: 'https://github.com/xzawar/RPS_finalproject' }
+] -%}
+<section class="page-hero wrap">
+  <p class="label"><span class="dot" aria-hidden="true"></span>Work</p>
+  <h1 class="display" data-rise>All the <span class="stk stk-blue" style="--r:-3deg">things</span><br>I’ve made</h1>
+  <p class="lead">Real products, used by real people or on their way there. Each one has a page with what it does and how I built it.</p>
+  {% doodle "sparkle", "ph-doodle" %}
+</section>
+
+<section class="wrap work-list" data-filter-scope>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" class="filter" aria-pressed="true" data-filter="all">All <span>{{ projects.length }}</span></button>
+    {%- for f in [['web', 'Web'], ['mobile', 'Mobile'], ['ai', 'AI'], ['desktop', 'Desktop']] %}
+    <button type="button" class="filter" aria-pressed="false" data-filter="{{ f[0] }}">{{ f[1] }} <span>{{ projects | related(f[0], 99) | length }}</span></button>
+    {%- endfor %}
+  </div>
+  <div class="grid-work">
+    {%- for p in projects %}
+    <a class="wcard" href="/work/{{ p.slug }}" data-cats="{{ p.cats | join(' ') }}" data-cursor-text="View">
+      {{ art(p) }}
+      <div class="wcard-meta">
+        <div>
+          <p class="kicker">{{ p.kind }} · {{ p.status }}</p>
+          <h2 class="wcard-title">{{ p.title }}</h2>
+          <p class="wcard-sum">{{ p.summary }}</p>
+        </div>
+        <span class="round-arrow" aria-hidden="true">{{ icon('arrow-ur') }}</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="filter-empty" hidden data-filter-empty>Nothing here yet.</p>
+</section>
+
+<section class="wrap more-gh">
+  <div class="sec-head">
+    <p class="label"><span class="dot" aria-hidden="true"></span>Smaller things</p>
+    <h2 class="h2">More on <span class="u-word">GitHub{% doodle "underline", "u-doodle" %}</span></h2>
+  </div>
+  <ul class="more-list" role="list">
+    {%- for m in more %}
+    <li><a href="{{ m.u }}" target="_blank" rel="noopener"><span class="more-t">{{ m.t }}</span><span class="more-d">{{ m.d }}</span><span class="round-arrow" aria-hidden="true">{{ icon('arrow-ur') }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="more-all"><a class="btn btn-ghost" href="{{ site.github }}" target="_blank" rel="noopener">{{ icon('github') }}<span>Everything on GitHub</span></a></p>
+</section>

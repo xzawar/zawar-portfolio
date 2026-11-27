@@ -1,0 +1,20 @@
+{%- from "partials/icons.njk" import icon -%}
+<div class="menu" id="menu" data-menu inert aria-label="Menu">
+  <div class="menu-in">
+    <nav class="menu-nav" aria-label="Menu">
+      <a href="/"><span>Home</span></a>
+      {%- for n in site.nav %}<a href="{{ n.url }}"><span>{{ n.label }}</span></a>{% endfor %}
+    </nav>
+    <div class="menu-foot">
+      <p class="menu-status"><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
+      <div class="menu-links">
+        {%- if site.email %}<a href="mailto:{{ site.email }}">{{ icon('mail') }}<span>{{ site.email }}</span></a>{% endif %}
+        <a href="{{ site.github }}" rel="noopener me" target="_blank">{{ icon('github') }}<span>GitHub</span></a>
+        {%- if site.linkedin %}<a href="{{ site.linkedin }}" rel="noopener me" target="_blank">{{ icon('linkedin') }}<span>LinkedIn</span></a>{% endif %}
+      </div>
+    </div>
+    {% doodle "squiggle", "menu-doodle m1" %}
+    {% doodle "star", "menu-doodle m2" %}
+    {% doodle "spiral", "menu-doodle m3" %}
+  </div>
+</div>

@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: Page not found
+description: "This page doesn’t exist."
+bodyClass: page-404
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="wrap nf">
+  <p class="nf-num" aria-hidden="true"><span>4</span><span class="nf-o">{% doodle "smile", "", false %}</span><span>4</span></p>
+  <h1 class="h2">This page wandered off.</h1>
+  <p class="lead">The link might be old, or there might be a typo. Everything else is still here.</p>
+  <div class="btn-row">
+    <a class="btn btn-blue" href="/"><span>Go home</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
+    <a class="btn btn-ghost" href="/work"><span>See my work</span></a>
+  </div>
+  {% doodle "spiral", "nf-d1" %}{% doodle "star", "nf-d2" %}
+</section>

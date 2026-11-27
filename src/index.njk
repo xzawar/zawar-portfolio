@@ -1,0 +1,158 @@
+---
+layout: layouts/base.njk
+bodyClass: page-home
+permalink: /
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/art.njk" import art -%}
+{%- set services = [
+  { name: 'Web apps & SaaS', icon: 'browser', desc: 'Dashboards, portals and multi-tenant platforms, with sign-in, roles, billing and reports.', proof: ['edusaas', 'sproutly'] },
+  { name: 'Mobile apps', icon: 'phone', desc: 'Android apps that keep working when the connection drops, from field tools to two-sided marketplaces.', proof: ['edusaas', 'one-click', 'support-chat'] },
+  { name: 'AI features', icon: 'sparkle', desc: 'Assistants, smart form-filling and daily summaries built on Claude, each with a plain fallback so the app never depends on one API.', proof: ['sproutly'] },
+  { name: 'Websites that move', icon: 'swirl', desc: 'Marketing sites with motion, doodles and personality that still load fast and read well to search engines.', proof: ['keykraft'] },
+  { name: 'Offline & desktop tools', icon: 'receipt', desc: 'Point-of-sale, inventory and billing software that runs on the shop’s own computer, with backups and receipts.', proof: ['smart-billing-pro'] }
+] -%}
+
+<section class="hero" data-hero>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="status" data-hero-item><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
+      <h1 class="hero-title" data-hero-title>
+        <span class="ln"><span class="ln-in">I build <span class="stk stk-blue" style="--r:-3deg">apps</span></span></span>
+        <span class="ln"><span class="ln-in">&amp; <span class="stk stk-ink" style="--r:2.5deg">AI tools</span> that</span></span>
+        <span class="ln"><span class="ln-in">people actually</span></span>
+        <span class="ln"><span class="ln-in"><span class="u-word">use.{% doodle "underline", "u-doodle" %}</span></span></span>
+      </h1>
+      <p class="lead hero-lead" data-hero-item>I’m {{ site.name }}, a {{ site.role | lower }} in {{ site.city }}. I design and build whole products: the database, the API, the app and the last little animation. Clients hire me for projects, and I’m open to joining a team.</p>
+      <div class="btn-row" data-hero-item>
+        <a class="btn btn-blue" href="/contact#project" data-magnet><span>Start a project</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
+        <a class="btn btn-ghost" href="/contact#hiring"><span>Hire me full-time</span></a>
+      </div>
+    </div>
+
+    <div class="hero-play" data-play>
+      <p class="hand hand-drag" aria-hidden="true">go on, drag them{% doodle "arrow", "hand-arrow" %}</p>
+      <ul class="stk-field" role="list" aria-label="Some of the tools I use">
+        <li class="toss stk-blue" style="--x:6%;--y:12%;--r:-9deg" data-toss>Next.js</li>
+        <li class="toss stk-white" style="--x:40%;--y:16%;--r:6deg" data-toss>Supabase</li>
+        <li class="toss stk-sky" style="--x:60%;--y:24%;--r:-4deg" data-toss>Offline-first</li>
+        <li class="toss stk-ink" style="--x:4%;--y:36%;--r:7deg" data-toss>Claude API</li>
+        <li class="toss stk-white" style="--x:52%;--y:48%;--r:-6deg" data-toss>PostgreSQL</li>
+        <li class="toss stk-blue" style="--x:20%;--y:60%;--r:9deg" data-toss>Android</li>
+        <li class="toss stk-sky" style="--x:2%;--y:80%;--r:-3deg" data-toss>GSAP</li>
+        <li class="toss stk-ink" style="--x:30%;--y:84%;--r:4deg" data-toss>Java</li>
+      </ul>
+      <div class="badge-rot" aria-hidden="true">
+        <svg class="badge-ring" viewBox="0 0 200 200" data-badge><defs><path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#badge-circle">full-stack developer ✦ {{ site.city | lower }} ✦ open to work ✦ </textPath></text></svg>
+        <span class="badge-core">{% doodle "smile", "", false %}</span>
+      </div>
+      {% doodle "star", "hero-star" %}
+      {% doodle "spiral", "hero-spiral" %}
+    </div>
+  </div>
+  <a class="scroll-hint" href="#work"><span class="hand">scroll for the good stuff</span>{% doodle "arrowDown", "", false %}</a>
+</section>
+
+<div class="ribbons" aria-hidden="true">
+  <div class="ribbon r-blue"><div class="ribbon-track">{% for i in [1, 2] %}<span>web apps</span><span>mobile apps</span><span>ai features</span><span>offline tools</span><span>websites that move</span>{% endfor %}</div></div>
+  <div class="ribbon r-ink"><div class="ribbon-track rev">{% for i in [1, 2] %}<span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Supabase</span><span>Expo</span><span>Java</span><span>Claude</span>{% endfor %}</div></div>
+</div>
+
+<section class="work-h" id="work" data-hs>
+  <div class="wrap work-h-head">
+    <div>
+      <p class="label"><span class="dot" aria-hidden="true"></span>Selected work</p>
+      <h2 class="h2" data-rise>Things I’ve <span class="u-word">shipped{% doodle "circle", "circle-doodle" %}</span></h2>
+    </div>
+    <p class="hs-count" aria-hidden="true"><span data-hs-idx>01</span> / {{ projects.length | pad2 }}</p>
+  </div>
+  <div class="hs-viewport" data-hs-viewport>
+    <div class="hs-track" data-hs-track>
+      {%- for p in projects %}
+      <a class="hs-card" href="/work/{{ p.slug }}" data-cursor-text="View">
+        {{ art(p) }}
+        <div class="hs-meta">
+          <p class="kicker">{{ p.kind }} · {{ p.year }}</p>
+          <h3 class="hs-title">{{ p.title }}</h3>
+          <p class="hs-sum">{{ p.summary }}</p>
+          <ul class="tags" role="list">{% for s in p.stack | batch(4) | first %}<li>{{ s }}</li>{% endfor %}</ul>
+        </div>
+      </a>
+      {%- endfor %}
+      <a class="hs-end" href="/work" data-cursor-text="Open">
+        <span class="hs-end-circle"><span>See all work</span>{{ icon('arrow-r') }}</span>
+        {% doodle "loop", "hs-end-doodle" %}
+      </a>
+    </div>
+  </div>
+  <div class="wrap"><div class="hs-progress" aria-hidden="true"><span data-hs-bar></span></div></div>
+</section>
+
+<section class="manifesto" data-manifesto>
+  <div class="wrap">
+    <p class="label"><span class="dot" aria-hidden="true"></span>What I care about</p>
+    <p class="mf-text" data-fill>I like software that feels simple on the outside. A till that works with no internet. A school that runs from one platform. A plant that reminds you to water it. Underneath it can be as clever as it needs to be. On the surface it should just work.</p>
+  </div>
+  {% doodle "heart", "mf-d1" %}
+  {% doodle "bolt", "mf-d2" %}
+  {% doodle "leaf", "mf-d3" %}
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="dot" aria-hidden="true"></span>For clients</p>
+      <h2 class="h2" data-rise>What I can <span class="stk stk-blue" style="--r:-2deg">build</span> for you</h2>
+      <p class="lead">Bring me a rough idea or a half-built app. I’ll help shape it, build it and put it online.</p>
+    </div>
+    <ul class="svc-list" role="list">
+      {%- for s in services %}
+      <li class="svc">
+        <span class="svc-ico">{% doodle s.icon, "", false %}</span>
+        <h3 class="svc-name">{{ s.name }}</h3>
+        <p class="svc-desc">{{ s.desc }}</p>
+        <p class="svc-proof"><span class="svc-proof-l">Seen in</span>{% for slug in s.proof %}{% for p in projects %}{% if p.slug == slug %}<a href="/work/{{ p.slug }}">{{ p.title }}</a>{% endif %}{% endfor %}{% endfor %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="team" id="hiring">
+  <div class="wrap team-in">
+    <div class="team-copy">
+      <p class="label"><span class="dot" aria-hidden="true"></span>For companies</p>
+      <h2 class="h2" data-rise>Hiring? Here’s who <span class="u-word">you’d get.{% doodle "underline", "u-doodle" %}</span></h2>
+      <ul class="team-list" role="list">
+        <li>{% doodle "check", "", false %}<p><b>End to end.</b> Database, API, web, mobile and deploy. I’ve shipped every layer on my own.</p></li>
+        <li>{% doodle "check", "", false %}<p><b>Plans before code.</b> I write a short spec and a plan first, and keep the docs next to the code.</p></li>
+        <li>{% doodle "check", "", false %}<p><b>Security from the start.</b> Row-level security, scoped sessions and rate limits go in on day one.</p></li>
+        <li>{% doodle "check", "", false %}<p><b>Offline-aware.</b> Several of my apps keep working with no connection at all.</p></li>
+        <li>{% doodle "check", "", false %}<p><b>At home with AI.</b> I build features on the Claude API and work alongside AI coding agents.</p></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="/contact#hiring" data-magnet><span>Hire me full-time</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
+        {%- if site.cv %}<a class="btn btn-ghost" href="{{ site.cv }}" target="_blank" rel="noopener">{{ icon('doc') }}<span>Download my CV</span></a>{% endif %}
+      </div>
+    </div>
+    <div class="idcard-wrap">
+      <div class="lanyard" aria-hidden="true"></div>
+      <div class="idcard" data-idcard>
+        <p class="id-top"><span>Developer pass</span><span class="live-dot" aria-hidden="true"></span></p>
+        <div class="id-avatar" aria-hidden="true"><span>{{ site.name | first | upper }}</span>{% doodle "sparkle", "id-spark", false %}</div>
+        <p class="id-name">{{ site.name }}</p>
+        <p class="id-role">{{ site.role }}</p>
+        <dl class="id-facts">
+          <div><dt>Based in</dt><dd>{{ site.location }}</dd></div>
+          <div><dt>Writes</dt><dd>TypeScript, JavaScript, Java, SQL</dd></div>
+          <div><dt>Ships</dt><dd>Web, Android, desktop</dd></div>
+          <div><dt>Status</dt><dd>Open to work</dd></div>
+        </dl>
+        <p class="id-bars" aria-hidden="true"></p>
+      </div>
+      <p class="hand hand-pull" aria-hidden="true">give it a tug</p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/toolbox.njk" %}

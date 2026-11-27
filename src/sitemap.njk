@@ -1,0 +1,13 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for u in ['/', '/work', '/about', '/contact'] %}
+  <url><loc>{{ u | absUrl }}</loc><lastmod>{{ build.iso | truncate(10, true, '') }}</lastmod></url>
+{%- endfor %}
+{%- for p in projects %}
+  <url><loc>{{ ('/work/' + p.slug) | absUrl }}</loc><lastmod>{{ build.iso | truncate(10, true, '') }}</lastmod></url>
+{%- endfor %}
+</urlset>

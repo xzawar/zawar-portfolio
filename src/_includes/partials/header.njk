@@ -1,0 +1,16 @@
+{%- from "partials/icons.njk" import icon -%}
+<header class="hdr" data-hdr>
+  <div class="hdr-in">
+    <a class="logo" href="/" aria-label="{{ site.name }}, home"><span class="logo-word">{{ site.name | lower }}</span><span class="logo-dot" aria-hidden="true"></span></a>
+    <nav class="hdr-nav" aria-label="Main">
+      {%- for n in site.nav %}
+      {%- set isCur = (n.url != '/#services') and (page.url.startsWith(n.url + '/') or page.url == n.url) %}
+      <a href="{{ n.url }}" data-scramble{% if isCur %} aria-current="page"{% endif %}><span>{{ n.label }}</span></a>
+      {%- endfor %}
+    </nav>
+    <div class="hdr-end">
+      <a class="btn btn-blue btn-sm hdr-cta" href="/contact" data-magnet><span>Hire me</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="menu-btn-txt">Menu</span><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
