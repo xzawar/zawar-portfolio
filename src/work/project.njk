@@ -66,6 +66,27 @@ eleventyComputed:
   </figure>
   {%- endif %}
 
+  {%- if p.palette %}
+  <section class="wrap cs-palette">
+    <div class="sec-head">
+      <p class="label"><span class="dot" aria-hidden="true"></span>Colour</p>
+      <h2 class="h2" data-rise>The <span class="stk stk-ink" style="--r:2deg">palette</span></h2>
+      <p class="lead">Measured from a screenshot of the live home screen: how much of the screen each colour covers. Tap a swatch to copy its code.</p>
+    </div>
+    <div class="pal-bar" aria-hidden="true">{% for c in p.palette %}<span style="--c:{{ c.hex }};flex:{{ c.share }} 1 0"></span>{% endfor %}</div>
+    <ul class="pal-list" role="list">
+      {%- for c in p.palette %}
+      <li><button type="button" class="swatch" style="--c:{{ c.hex }}" data-copy="{{ c.hex }}" aria-label="Copy {{ c.name }} {{ c.hex }}">
+        <span class="swatch-chip"></span>
+        <span class="swatch-name">{{ c.name }}</span>
+        <span class="swatch-hex"><span data-copy-label>{{ c.hex }}</span></span>
+        <span class="swatch-pct">{{ c.share }}%</span>
+      </button></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
   <section class="wrap cs-build">
     <div class="cs-build-copy">
       <p class="label"><span class="dot" aria-hidden="true"></span>How it’s built</p>
@@ -79,13 +100,14 @@ eleventyComputed:
     </ul>
   </section>
 
-  <nav class="next" aria-label="Next project">
-    <a class="next-link" href="/work/{{ nxt.slug }}" data-cursor-text="Next">
-      <span class="next-fill" aria-hidden="true"></span>
+  <nav class="next" aria-label="Next project" data-next>
+    <a class="next-link" href="/work/{{ nxt.slug }}" data-cursor-text="Next" data-next-link>
+      <span class="next-fill" aria-hidden="true" data-next-fill></span>
       <span class="wrap next-in">
         <span class="label">Next project</span>
-        <span class="next-title">{{ nxt.title }}<span class="round-arrow" aria-hidden="true">{{ icon('arrow-r') }}</span></span>
+        <span class="next-title">{{ nxt.title }}<span class="next-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="next-ring-bg" cx="50" cy="50" r="46"/><circle class="next-ring-fg" cx="50" cy="50" r="46" pathLength="1" data-next-ring/></svg>{{ icon('arrow-r') }}</span></span>
         <span class="next-sum">{{ nxt.summary }}</span>
+        <span class="next-hint" data-next-hint><span class="hand">keep scrolling to open it</span></span>
       </span>
     </a>
   </nav>

@@ -22,7 +22,7 @@
         if (s) s.setItem('z-intro', '1');
       } catch (e) {}
       // Never leave a cover on screen if the main script fails to load.
-      window.__safety = setTimeout(function () { h.classList.remove('has-intro', 'wiping'); h.classList.add('ready'); }, 4200);
+      window.__safety = setTimeout(function () { h.classList.remove('has-intro', 'wiping'); h.classList.add('ready'); }, 7000);
     })(document);
   </script>
   <title>{{ pageTitle }}</title>
@@ -44,8 +44,8 @@
   <meta name="theme-color" content="#2F5BFF">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css?v={{ build.hash }}">
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
@@ -61,12 +61,26 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="intro" aria-hidden="true" data-intro>
-    <div class="intro-rail" data-intro-rail><span>ideas</span><span>into</span><span>apps</span><span class="hl">people use</span></div>
-    <p class="intro-name" data-intro-name>{{ site.name | lower | letters | safe }}<span class="intro-dot"></span></p>
-    <p class="intro-sub" data-intro-sub>{{ site.role }} · {{ site.city }}</p>
+    <p class="intro-corner tl">{{ site.name }} — Portfolio</p>
+    <p class="intro-corner tr">{{ site.city }}, {{ build.year }}</p>
+    <div class="intro-stage" data-intro-stage>
+      <div class="intro-rail" data-intro-rail><span>ideas</span><span>into</span><span>apps</span><span class="hl">people use</span></div>
+    </div>
+    <div class="intro-id" data-intro-id>
+      <p class="intro-name" data-intro-name>{{ site.name | upper | letters | safe }}<span class="intro-dot"></span></p>
+      <span class="intro-rule" data-intro-rule></span>
+      <p class="intro-sub" data-intro-sub>{{ site.role }} · Web · Mobile · AI</p>
+    </div>
+    <p class="intro-count" data-intro-count>000</p>
+    <span class="intro-bar" data-intro-bar></span>
   </div>
-  <div class="wipe" aria-hidden="true" data-wipe><p class="wipe-label" data-wipe-label></p></div>
-  <script>(function () { var l = document.querySelector('[data-wipe-label]'); if (l && window.__wipe) l.textContent = window.__wipe; })();</script>
+  <div class="pt" aria-hidden="true" data-pt>
+    <svg class="pt-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="pt-path" data-pt-path d="M 0 100 V 100 Q 50 100 100 100 V 100 z"/></svg>
+    <div class="pt-stage"><p class="pt-label" data-pt-label></p><span class="pt-rule" data-pt-rule></span><p class="pt-sub">{{ site.name }} — {{ site.role }}</p></div>
+  </div>
+  <script>(function () { var l = document.querySelector('[data-pt-label]'); if (l && window.__wipe) l.textContent = window.__wipe; })();</script>
+  <canvas class="ink" data-ink aria-hidden="true"></canvas>
+  <div class="sprog" aria-hidden="true"><span class="sprog-bar" data-sprog></span><span class="sprog-pct" data-sprog-pct>0%</span></div>
 
   {% include "partials/header.njk" %}
   <main id="main" tabindex="-1">
@@ -80,7 +94,6 @@
   <script defer src="/vendor/gsap.min.js"></script>
   <script defer src="/vendor/ScrollTrigger.min.js"></script>
   <script defer src="/vendor/DrawSVGPlugin.min.js"></script>
-  <script defer src="/vendor/SplitText.min.js"></script>
   <script defer src="/vendor/Draggable.min.js"></script>
   <script defer src="/vendor/InertiaPlugin.min.js"></script>
   <script defer src="/vendor/lenis.min.js"></script>

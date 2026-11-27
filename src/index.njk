@@ -13,7 +13,12 @@ permalink: /
   { name: 'Offline & desktop tools', icon: 'receipt', desc: 'Point-of-sale, inventory and billing software that runs on the shop’s own computer, with backups and receipts.', proof: ['smart-billing-pro'] }
 ] -%}
 
-<section class="hero" data-hero>
+<section class="hero" data-hero data-doodle-zone>
+  <div class="wrap hero-meta" data-hero-item aria-hidden="true">
+    <span>(Portfolio ’{{ build.year % 100 }})</span>
+    <span>Web · Mobile · AI · Offline</span>
+    <span>{{ site.city }} <span data-clock data-tz="{{ site.timezone }}"></span></span>
+  </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="status" data-hero-item><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
@@ -50,6 +55,7 @@ permalink: /
       {% doodle "spiral", "hero-spiral" %}
     </div>
   </div>
+  <p class="hand hand-click" aria-hidden="true" data-hero-item>psst: click anywhere up here to doodle</p>
   <a class="scroll-hint" href="#work"><span class="hand">scroll for the good stuff</span>{% doodle "arrowDown", "", false %}</a>
 </section>
 

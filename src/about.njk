@@ -37,6 +37,23 @@ permalink: /about/
   </div>
 </section>
 
+<section class="pile-sec" data-pile-sec>
+  <div class="wrap pile-head">
+    <p class="label"><span class="dot" aria-hidden="true"></span>The pile</p>
+    <h2 class="h2" data-rise>Things on my <span class="stk stk-blue" style="--r:-2deg">desk</span></h2>
+    <p class="lead">Grab a card and throw it around. Click one to open the project.</p>
+  </div>
+  <div class="pile" data-pile>
+    {%- for p in projects %}
+    <a class="pile-card" href="/work/{{ p.slug }}" style="--r:{{ [-8, 5, -3, 9, -6, 3][loop.index0 % 6] }}deg;--x:{{ [4, 22, 40, 58, 14, 48][loop.index0 % 6] }}%;--y:{{ [8, 2, 12, 4, 40, 36][loop.index0 % 6] }}%" data-pile-card data-cursor-text="Drag">
+      <img src="{{ p.img.desktop if p.img else p.cover }}" alt="{{ p.title }}" width="1440" height="900" loading="lazy" decoding="async" draggable="false">
+      <span class="pile-cap"><b>{{ p.title }}</b><span>{{ p.kind }}</span></span>
+    </a>
+    {%- endfor %}
+    <p class="hand pile-hint" aria-hidden="true">yes, you can throw them</p>
+  </div>
+</section>
+
 <section class="wrap principles">
   <div class="sec-head">
     <p class="label"><span class="dot" aria-hidden="true"></span>How I work</p>

@@ -1,6 +1,7 @@
 // Your projects. Order here is the order on the site.
 // Every claim below comes from the project's own README or live site.
 // `art` draws an illustration when a project has no screenshot (receipt, map, chat).
+// `palette` shares were measured from a screenshot of each live home screen.
 export default [
   {
     slug: 'edusaas',
@@ -34,6 +35,11 @@ export default [
     ],
     img: { desktop: '/assets/img/work/edusaas-desktop.jpg', mobile: '/assets/img/work/edusaas-mobile.jpg' },
     url: 'edusaas-tau.vercel.app',
+    palette: [
+      { name: 'Midnight', hex: '#1C1259', share: 87 },
+      { name: 'Paper', hex: '#FFFFFF', share: 9 },
+      { name: 'Lilac', hex: '#AA9BFF', share: 4 },
+    ],
     tone: 'deep',
   },
   {
@@ -67,10 +73,17 @@ export default [
     ],
     img: { desktop: '/assets/img/work/sproutly-desktop.jpg', mobile: '/assets/img/work/sproutly-mobile.jpg', extra: '/assets/img/work/sproutly-home3d.jpg', extraAlt: 'Sproutly’s 3D home: a low-poly house and garden with plants placed where they live' },
     url: 'sproutlypcms.vercel.app',
+    palette: [
+      { name: 'Paper', hex: '#FFFFFF', share: 55 },
+      { name: 'Leaf wash', hex: '#F6F9EC', share: 31 },
+      { name: 'Sprout lime', hex: '#B6FE00', share: 12 },
+      { name: 'Forest', hex: '#034102', share: 2 },
+    ],
     tone: 'sky',
   },
   {
     slug: 'smart-billing-pro',
+    cover: '/assets/img/work/smart-billing-pro-art.png',
     title: 'Smart Billing Pro',
     kind: 'Desktop app',
     cats: ['desktop'],
@@ -125,10 +138,17 @@ export default [
     links: [{ label: 'Visit keykraftt.com', url: 'https://www.keykraftt.com' }],
     img: { desktop: '/assets/img/work/keykraft-desktop.jpg', mobile: '/assets/img/work/keykraft-mobile.jpg', extra: '/assets/img/work/keykraft-ai.jpg', extraAlt: 'KeyKraft’s Agentic AI page with a live support-agent illustration' },
     url: 'keykraftt.com',
+    palette: [
+      { name: 'Chalk', hex: '#FAFAF5', share: 77 },
+      { name: 'Paper', hex: '#FFFFFF', share: 12 },
+      { name: 'Lime', hex: '#76B900', share: 6 },
+      { name: 'Ink', hex: '#11130D', share: 5 },
+    ],
     tone: 'paper',
   },
   {
     slug: 'one-click',
+    cover: '/assets/img/work/one-click-art.png',
     title: 'One Click',
     kind: 'Mobile marketplace',
     cats: ['mobile'],
@@ -153,6 +173,7 @@ export default [
   },
   {
     slug: 'support-chat',
+    cover: '/assets/img/work/support-chat-art.png',
     title: 'Support Chat',
     kind: 'Android app + web console',
     cats: ['mobile', 'web'],

@@ -25,8 +25,26 @@ permalink: /work/
     {%- for f in [['web', 'Web'], ['mobile', 'Mobile'], ['ai', 'AI'], ['desktop', 'Desktop']] %}
     <button type="button" class="filter" aria-pressed="false" data-filter="{{ f[0] }}">{{ f[1] }} <span>{{ projects | related(f[0], 99) | length }}</span></button>
     {%- endfor %}
+    <div class="views" role="group" aria-label="Layout">
+      <button type="button" class="view-btn" aria-pressed="false" data-view="list">List</button>
+      <button type="button" class="view-btn" aria-pressed="true" data-view="grid">Grid</button>
+    </div>
   </div>
-  <div class="grid-work">
+  <ol class="wlist" role="list" data-wlist hidden>
+    {%- for p in projects %}
+    <li data-cats="{{ p.cats | join(' ') }}">
+      <a class="wrow" href="/work/{{ p.slug }}" data-preview="{{ p.img.desktop if p.img else p.cover }}" data-cursor-text="Open">
+        <span class="wrow-num">{{ loop.index | pad2 }}</span>
+        <span class="wrow-title"><span class="wrow-t" data-text="{{ p.title }}">{{ p.title }}</span></span>
+        <span class="wrow-kind">{{ p.kind }}</span>
+        <span class="wrow-year">{{ p.year }}</span>
+        <span class="round-arrow" aria-hidden="true">{{ icon('arrow-ur') }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+  <div class="wprev" aria-hidden="true" data-wprev><div class="wprev-in">{% for p in projects %}<img src="{{ p.img.desktop if p.img else p.cover }}" alt="" width="1440" height="900" loading="lazy" decoding="async" data-wprev-img="{{ p.img.desktop if p.img else p.cover }}">{% endfor %}</div></div>
+  <div class="grid-work" data-wgrid>
     {%- for p in projects %}
     <a class="wcard" href="/work/{{ p.slug }}" data-cats="{{ p.cats | join(' ') }}" data-cursor-text="View">
       {{ art(p) }}
