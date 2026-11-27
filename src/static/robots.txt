@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zawar-portfolio.vercel.app/sitemap.xml
+Sitemap: https://zawar-portfolio-two.vercel.app/sitemap.xml

@@ -10,7 +10,7 @@ export default {
   availability: 'Open to freelance projects and full-time roles',
 
   // Public origin of the deployed site (used for canonical links and social cards).
-  origin: 'https://zawar-portfolio.vercel.app',
+  origin: 'https://zawar-portfolio-two.vercel.app',
 
   // Contact channels. Leave a value empty to hide it.
   email: '',
