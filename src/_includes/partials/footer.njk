@@ -1,39 +1,23 @@
-{%- from "partials/icons.njk" import icon -%}
-<footer class="ftr" data-ftr>
-  {% footerDoodles page.url %}
-  <div class="wrap ftr-top">
-    <p class="label label-on-blue"><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
-    <h2 class="ftr-title">Got a project<br>or a role? <span class="ftr-hl">Let’s talk.</span></h2>
-    <div class="btn-row">
-      <a class="btn btn-ink" href="/contact#project" data-magnet><span>Start a project</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
-      <a class="btn btn-ghost-white" href="/contact#hiring"><span>I’m hiring</span></a>
+<footer class="ftr">
+  {%- if not hideCta %}
+  <div class="wrap ftr-cta">
+    <h2 class="ftr-title h-xl" data-rise>
+      <span class="ln"><span class="ln-in">Let’s work</span></span>
+      <span class="ln"><span class="ln-in"><span class="inline-img" aria-hidden="true" data-cycle>{% for p in projects %}<img src="{{ p.image }}" alt="" loading="lazy"{% if loop.first %} class="on"{% endif %}>{% endfor %}</span>together</span></span>
+    </h2>
+    <div class="ftr-copy">
+      <p class="lead">Have a product in mind, or a role to fill? Tell me about it. I’ll help shape it, build it and put it online.</p>
+      <a class="arrow-link" href="/contact"><span>Say hello</span><span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
-  <div class="wrap ftr-grid">
-    <div class="ftr-brand">
-      <a class="logo logo-ftr" href="/" aria-label="{{ site.name }}, home"><span class="logo-word">{{ site.name | lower }}</span><span class="logo-dot" aria-hidden="true"></span></a>
-      <p>{{ site.role }} in {{ site.city }}. I build web apps, mobile apps and AI tools, from the database to the last animation.</p>
-    </div>
-    <nav class="ftr-col" aria-label="Pages">
-      <h3>Pages</h3>
-      <a href="/">Home</a><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a>
-    </nav>
-    <nav class="ftr-col" aria-label="Projects">
-      <h3>Projects</h3>
-      {%- for p in projects | batch(4) | first %}<a href="/work/{{ p.slug }}">{{ p.title }}</a>{% endfor %}
-    </nav>
-    <div class="ftr-col">
-      <h3>Say hi</h3>
-      {%- if site.email %}<a href="mailto:{{ site.email }}">{{ icon('mail') }} {{ site.email }}</a>{% endif %}
-      {%- if site.phone %}<a href="tel:{{ site.phone | replace(' ', '') }}">{{ icon('phone') }} {{ site.phone }}</a>{% endif %}
-      <a href="{{ site.github }}" rel="noopener me" target="_blank">{{ icon('github') }} GitHub</a>
-      {%- if site.linkedin %}<a href="{{ site.linkedin }}" rel="noopener me" target="_blank">{{ icon('linkedin') }} LinkedIn</a>{% endif %}
-      <p class="ftr-time">{{ icon('clock') }} <span><span data-clock data-tz="{{ site.timezone }}">{{ site.city }}</span> in {{ site.city }}</span></p>
-    </div>
+  <div class="wrap ftr-thumbs">
+    {%- for p in projects %}<a href="/work/{{ p.slug }}" data-cursor="Open" aria-label="{{ p.title }}"><img src="{{ p.image }}" alt="" loading="lazy" width="1440" height="900"></a>{% endfor %}
   </div>
-  <p class="ftr-word" aria-hidden="true" data-ftr-word>{{ site.name | lower | letters | safe }}</p>
-  <div class="wrap ftr-bottom">
-    <p>© {{ build.year }} {{ site.name }}. Designed and built by me.</p>
-    <button class="to-top" type="button" data-to-top><span>Back to top</span>{{ icon('arrow-up') }}</button>
+  {%- endif %}
+  <div class="wrap ftr-bottom mono">
+    <span>© {{ build.year }} {{ site.name }}</span>
+    <span>A full-stack developer based in {{ site.location }}.</span>
+    <a href="{{ site.github }}" target="_blank" rel="noopener me">GitHub ↗</a>
+    <button type="button" data-to-top>Back to top ↑</button>
   </div>
 </footer>

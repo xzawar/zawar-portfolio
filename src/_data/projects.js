@@ -1,10 +1,11 @@
 // Your projects. Order here is the order on the site.
 // Every claim below comes from the project's own README or live site.
-// `art` draws an illustration when a project has no screenshot (receipt, map, chat).
+// `image` is the main picture used on cards and previews; `img` holds extra screenshots when a project is live.
 // `palette` shares were measured from a screenshot of each live home screen.
 export default [
   {
     slug: 'edusaas',
+    image: '/assets/img/work/edusaas-desktop.jpg',
     title: 'EDUsaas',
     kind: 'SaaS platform',
     cats: ['web', 'mobile'],
@@ -40,10 +41,10 @@ export default [
       { name: 'Paper', hex: '#FFFFFF', share: 9 },
       { name: 'Lilac', hex: '#AA9BFF', share: 4 },
     ],
-    tone: 'deep',
   },
   {
     slug: 'sproutly',
+    image: '/assets/img/work/sproutly-desktop.jpg',
     title: 'Sproutly',
     kind: 'Web app with AI',
     cats: ['web', 'ai'],
@@ -79,11 +80,10 @@ export default [
       { name: 'Sprout lime', hex: '#B6FE00', share: 12 },
       { name: 'Forest', hex: '#034102', share: 2 },
     ],
-    tone: 'sky',
   },
   {
     slug: 'smart-billing-pro',
-    cover: '/assets/img/work/smart-billing-pro-art.png',
+    image: '/assets/img/work/smart-billing-pro-cover.jpg',
     title: 'Smart Billing Pro',
     kind: 'Desktop app',
     cats: ['desktop'],
@@ -108,11 +108,10 @@ export default [
       'Currency, tax, receipt text and numbering are all set by the shop, with an optional startup PIN.',
     ],
     links: [{ label: 'Code on GitHub', url: 'https://github.com/xzawar/SmartBillingPro' }],
-    art: 'receipt',
-    tone: 'soft',
   },
   {
     slug: 'keykraft',
+    image: '/assets/img/work/keykraft-desktop.jpg',
     title: 'KeyKraft',
     kind: 'Agency website',
     cats: ['web'],
@@ -144,11 +143,10 @@ export default [
       { name: 'Lime', hex: '#76B900', share: 6 },
       { name: 'Ink', hex: '#11130D', share: 5 },
     ],
-    tone: 'paper',
   },
   {
     slug: 'one-click',
-    cover: '/assets/img/work/one-click-art.png',
+    image: '/assets/img/work/one-click-cover.jpg',
     title: 'One Click',
     kind: 'Mobile marketplace',
     cats: ['mobile'],
@@ -168,12 +166,10 @@ export default [
     stack: ['Android', 'Node.js', 'Fastify', 'PostgreSQL', 'PostGIS', 'Redis', 'Next.js'],
     highlights: ['Open questions and their default answers are written down before they become code.'],
     links: [{ label: 'Code on GitHub', url: 'https://github.com/xzawar/oneclick' }],
-    art: 'map',
-    tone: 'sky',
   },
   {
     slug: 'support-chat',
-    cover: '/assets/img/work/support-chat-art.png',
+    image: '/assets/img/work/support-chat-cover.jpg',
     title: 'Support Chat',
     kind: 'Android app + web console',
     cats: ['mobile', 'web'],
@@ -193,7 +189,5 @@ export default [
     stack: ['Android', 'Firebase Auth', 'Realtime Database', 'Firestore', 'PWA'],
     highlights: ['Removing a browser session from the phone revokes that browser’s access straight away.'],
     links: [{ label: 'Web console on GitHub', url: 'https://github.com/xzawar/webapp-chatsupport' }],
-    art: 'chat',
-    tone: 'soft',
   },
 ];

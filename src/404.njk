@@ -5,15 +5,14 @@ description: "This page doesn’t exist."
 bodyClass: page-404
 permalink: /404.html
 eleventyExcludeFromCollections: true
+hideCta: true
 ---
-{%- from "partials/icons.njk" import icon -%}
-<section class="wrap nf">
-  <p class="nf-num" aria-hidden="true"><span>4</span><span class="nf-o">{% doodle "smile", "", false %}</span><span>4</span></p>
-  <h1 class="h2">This page wandered off.</h1>
-  <p class="lead">The link might be old, or there might be a typo. Everything else is still here.</p>
-  <div class="btn-row">
-    <a class="btn btn-blue" href="/"><span>Go home</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
-    <a class="btn btn-ghost" href="/work"><span>See my work</span></a>
+<section class="nf">
+  <p class="mono muted">(Error 404)</p>
+  <h1 class="hero-title"><span class="ln"><span class="ln-in">Not found</span></span></h1>
+  <p class="lead muted" style="max-width: 30ch">The link might be old, or there might be a typo. Everything else is still here.</p>
+  <div style="display:flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+    <a class="pill" href="/"><span>Go home</span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="pill pill-ghost" href="/work"><span>See the work</span><span class="arr" aria-hidden="true">→</span></a>
   </div>
-  {% doodle "spiral", "nf-d1" %}{% doodle "star", "nf-d2" %}
 </section>

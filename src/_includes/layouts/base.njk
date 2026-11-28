@@ -11,18 +11,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
     (function (d) {
-      var h = d.documentElement, s = null, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var h = d.documentElement, s = null, l = null, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.className = 'js';
+      try { l = window.localStorage; } catch (e) {}
+      try { var t = l && l.getItem('z-theme'); if (t === 'dark' || t === 'light') h.setAttribute('data-theme', t); } catch (e) {}
       try { s = window.sessionStorage; } catch (e) {}
       try {
         var w = s && s.getItem('z-wipe');
         if (w !== null && !reduce) { h.classList.add('wiping'); window.__wipe = w; }
         if (s) s.removeItem('z-wipe');
-        if (!reduce && !(w !== null) && !(s && s.getItem('z-intro'))) h.classList.add('has-intro');
+        if (!reduce && w === null && !(s && s.getItem('z-intro'))) h.classList.add('has-intro');
         if (s) s.setItem('z-intro', '1');
       } catch (e) {}
       // Never leave a cover on screen if the main script fails to load.
-      window.__safety = setTimeout(function () { h.classList.remove('has-intro', 'wiping'); h.classList.add('ready'); }, 7000);
+      window.__safety = setTimeout(function () { h.classList.remove('has-intro', 'wiping'); h.classList.add('ready'); }, 5000);
     })(document);
   </script>
   <title>{{ pageTitle }}</title>
@@ -41,11 +43,13 @@
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ desc }}">
   <meta name="twitter:image" content="{{ '/assets/og.png' | absUrl }}">
-  <meta name="theme-color" content="#2F5BFF">
+  <meta name="theme-color" content="#E5E5E2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css?v={{ build.hash }}">
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
@@ -61,41 +65,26 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="intro" aria-hidden="true" data-intro>
-    <p class="intro-corner tl">{{ site.name }} — Portfolio</p>
-    <p class="intro-corner tr">{{ site.city }}, {{ build.year }}</p>
-    <div class="intro-stage" data-intro-stage>
-      <div class="intro-rail" data-intro-rail><span>ideas</span><span>into</span><span>apps</span><span class="hl">people use</span></div>
-    </div>
-    <div class="intro-id" data-intro-id>
-      <p class="intro-name" data-intro-name>{{ site.name | upper | letters | safe }}<span class="intro-dot"></span></p>
-      <span class="intro-rule" data-intro-rule></span>
-      <p class="intro-sub" data-intro-sub>{{ site.role }} · Web · Mobile · AI</p>
-    </div>
-    <p class="intro-count" data-intro-count>000</p>
-    <span class="intro-bar" data-intro-bar></span>
+    <p class="intro-word h-xl" data-intro-word>{% for ch in site.name | upper | list %}<span>{{ ch }}</span>{% endfor %}</p>
+    <div class="intro-row"><span>{{ site.role }}</span><span data-intro-count>000</span></div>
   </div>
-  <div class="pt" aria-hidden="true" data-pt>
-    <svg class="pt-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="pt-path" data-pt-path d="M 0 100 V 100 Q 50 100 100 100 V 100 z"/></svg>
-    <div class="pt-stage"><p class="pt-label" data-pt-label></p><span class="pt-rule" data-pt-rule></span><p class="pt-sub">{{ site.name }} — {{ site.role }}</p></div>
-  </div>
+  <div class="pt" aria-hidden="true" data-pt><p class="pt-label h-xl" data-pt-label></p></div>
   <script>(function () { var l = document.querySelector('[data-pt-label]'); if (l && window.__wipe) l.textContent = window.__wipe; })();</script>
-  <canvas class="ink" data-ink aria-hidden="true"></canvas>
-  <div class="sprog" aria-hidden="true"><span class="sprog-bar" data-sprog></span><span class="sprog-pct" data-sprog-pct>0%</span></div>
 
+  <div class="progress" aria-hidden="true" data-progress></div>
   {% include "partials/header.njk" %}
   <main id="main" tabindex="-1">
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
   {% include "partials/menu.njk" %}
+
+  <p class="corner corner-r" aria-hidden="true" data-corner>{{ site.city }}, PK&nbsp;&nbsp;<span data-clock data-tz="{{ site.timezone }}" data-seconds>00:00:00</span></p>
+  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor-label" data-cursor-label>View</span></div>
   <script type="application/json" data-titles>{"/": "Home", "/work": "Work", "/about": "About", "/contact": "Contact"{% for p in projects %}, "/work/{{ p.slug }}": {{ p.title | dump | safe }}{% endfor %}}</script>
-  <div class="cursor" aria-hidden="true" data-cursor><span class="cursor-label" data-cursor-label></span></div>
 
   <script defer src="/vendor/gsap.min.js"></script>
   <script defer src="/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="/vendor/DrawSVGPlugin.min.js"></script>
-  <script defer src="/vendor/Draggable.min.js"></script>
-  <script defer src="/vendor/InertiaPlugin.min.js"></script>
   <script defer src="/vendor/lenis.min.js"></script>
   <script defer src="/js/site.js?v={{ build.hash }}"></script>
 </body>

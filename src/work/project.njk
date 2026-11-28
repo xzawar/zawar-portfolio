@@ -10,105 +10,95 @@ eleventyComputed:
   title: "{{ project.title }}"
   description: "{{ project.summary }} {{ project.kind }} by Zawar."
 ---
-{%- from "partials/icons.njk" import icon -%}
-{%- from "partials/art.njk" import art -%}
 {%- set p = project -%}
 {%- set nxt = projects | nextOf(p.slug) -%}
-<article class="cs">
-  <header class="cs-hero wrap">
-    <a class="back" href="/work">{{ icon('arrow-l') }}<span>All work</span></a>
-    <p class="label"><span class="dot" aria-hidden="true"></span>{{ p.kind }} · {{ p.year }}</p>
-    <h1 class="display cs-title" data-rise>{{ p.title }}</h1>
-    <p class="lead cs-lead">{{ p.summary }}</p>
-    <dl class="cs-meta">
-      <div><dt>Role</dt><dd>{{ p.role }}</dd></div>
-      <div><dt>Type</dt><dd>{{ p.kind }}</dd></div>
-      <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
-      <div><dt>Built with</dt><dd>{{ p.stack | batch(3) | first | join(', ') }}</dd></div>
-    </dl>
-    <div class="btn-row">
-      {%- for l in p.links %}
-      <a class="btn {{ 'btn-blue' if loop.first else 'btn-ghost' }}" href="{{ l.url }}" target="_blank" rel="noopener"{% if loop.first %} data-magnet{% endif %}><span>{{ l.label }}</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
-      {%- endfor %}
+{%- set n = projects | indexOf(p.slug) -%}
+<article>
+  <header class="wrap phead">
+    <div class="phead-meta mono">
+      <a class="arrow-link" href="/work"><span>← All work</span></a>
+      <span>Project {{ n | pad2 }} / {{ projects.length | pad2 }}</span>
+      <span>{{ p.year }}</span>
     </div>
-    {% doodle "star", "cs-star" %}
+    <h1 class="cs-title display" data-rise><span class="ln"><span class="ln-in">{{ p.title }}</span></span></h1>
+    <div class="phead-row">
+      <p class="lead">{{ p.summary }}</p>
+      <div style="display:grid; gap: 26px">
+        <dl class="cs-meta mono">
+          <div><dt>Role</dt><dd>{{ p.role }}</dd></div>
+          <div><dt>Type</dt><dd>{{ p.kind }}</dd></div>
+          <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
+          <div><dt>Built with</dt><dd>{{ p.stack | batch(3) | first | join(', ') }}</dd></div>
+        </dl>
+        <div class="cs-links">
+          {%- for l in p.links %}
+          <a class="pill{{ '' if loop.first else ' pill-ghost' }}" href="{{ l.url }}" target="_blank" rel="noopener"{% if loop.first %} data-magnet{% endif %}><span>{{ l.label }}</span><span class="arr" aria-hidden="true">↗</span></a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
   </header>
 
-  <div class="wrap cs-visual">{{ art(p, 'hero', true) }}</div>
+  <figure class="wrap"><div class="cs-hero" data-reveal-img><img src="{{ p.image }}" alt="{{ p.title }}" width="1440" height="900" fetchpriority="high" data-parallax></div></figure>
 
-  <section class="wrap cs-intro">
-    <p class="label"><span class="dot" aria-hidden="true"></span>Overview</p>
-    <p class="cs-intro-text" data-fill>{{ p.intro }}</p>
+  <section class="wrap sec cs-split">
+    <p class="mono muted">(Overview)</p>
+    <p class="lead" data-reveal>{{ p.intro }}</p>
   </section>
 
-  <section class="wrap cs-features">
+  <section class="wrap">
     <div class="sec-head">
-      <p class="label"><span class="dot" aria-hidden="true"></span>What it does</p>
-      <h2 class="h2" data-rise>The <span class="stk stk-blue" style="--r:-2deg">good</span> bits</h2>
+      <h2 class="h-xl" data-rise><span class="ln"><span class="ln-in">What it does</span></span></h2>
+      <span class="mono muted">{{ p.features.length | pad2 }} features</span>
     </div>
-    <ul class="feat-grid" role="list">
+    <ol class="feat-grid" role="list">
       {%- for f in p.features %}
-      <li class="feat">
-        {% doodle "check", "", false %}
-        <h3 class="h4">{{ f.t }}</h3>
-        <p>{{ f.d }}</p>
-      </li>
+      <li class="step"><span class="step-n">{{ loop.index | pad2 }}</span><div><h3><span class="sl">/</span>{{ f.t | lower }}</h3><p>{{ f.d }}</p></div></li>
       {%- endfor %}
-    </ul>
+    </ol>
   </section>
 
   {%- if p.img and p.img.extra %}
-  <figure class="wrap cs-extra">
-    <div class="shot shot-lg">
-      <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ p.url }}</span></div>
-      <img src="{{ p.img.extra }}" alt="{{ p.img.extraAlt }}" width="1440" height="900" loading="lazy" decoding="async">
-    </div>
-  </figure>
+  <figure class="wrap sec" style="padding-bottom: 0"><div class="cs-shot" data-reveal-img><img src="{{ p.img.extra }}" alt="{{ p.img.extraAlt }}" width="1440" height="900" loading="lazy" data-parallax></div></figure>
   {%- endif %}
 
   {%- if p.palette %}
-  <section class="wrap cs-palette">
+  <section class="wrap sec" style="padding-bottom: 0">
     <div class="sec-head">
-      <p class="label"><span class="dot" aria-hidden="true"></span>Colour</p>
-      <h2 class="h2" data-rise>The <span class="stk stk-ink" style="--r:2deg">palette</span></h2>
-      <p class="lead">Measured from a screenshot of the live home screen: how much of the screen each colour covers. Tap a swatch to copy its code.</p>
+      <h2 class="h-xl" data-rise><span class="ln"><span class="ln-in">Colour</span></span></h2>
+      <span class="mono muted">Share of the live home screen</span>
     </div>
-    <div class="pal-bar" aria-hidden="true">{% for c in p.palette %}<span style="--c:{{ c.hex }};flex:{{ c.share }} 1 0"></span>{% endfor %}</div>
-    <ul class="pal-list" role="list">
+    <div class="pal">
       {%- for c in p.palette %}
-      <li><button type="button" class="swatch" style="--c:{{ c.hex }}" data-copy="{{ c.hex }}" aria-label="Copy {{ c.name }} {{ c.hex }}">
-        <span class="swatch-chip"></span>
-        <span class="swatch-name">{{ c.name }}</span>
-        <span class="swatch-hex"><span data-copy-label>{{ c.hex }}</span></span>
-        <span class="swatch-pct">{{ c.share }}%</span>
-      </button></li>
+      <button type="button" class="sw" style="--c:{{ c.hex }};--t:{{ '#111111' if (c.hex == '#FFFFFF' or c.hex == '#F6F9EC' or c.hex == '#FAFAF5' or c.hex == '#B6FE00' or c.hex == '#AA9BFF' or c.hex == '#76B900') else '#FFFFFF' }}" data-copy="{{ c.hex }}" aria-label="Copy {{ c.name }} {{ c.hex }}">
+        <span class="h-l">{{ c.share }}%</span>
+        <span class="mono"><span>{{ c.name }}</span><span data-copy-label>{{ c.hex }}</span></span>
+      </button>
       {%- endfor %}
-    </ul>
+    </div>
   </section>
   {%- endif %}
 
-  <section class="wrap cs-build">
-    <div class="cs-build-copy">
-      <p class="label"><span class="dot" aria-hidden="true"></span>How it’s built</p>
-      <h2 class="h2" data-rise>Under the <span class="u-word">hood{% doodle "underline", "u-doodle" %}</span></h2>
-      <ul class="tags tags-lg" role="list">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+  <section class="wrap sec cs-split">
+    <div style="display:grid; gap: 22px; align-content: start">
+      <p class="mono muted">(Under the hood)</p>
+      <ul class="stack-list mono" role="list">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
     </div>
-    <ul class="notes" role="list">
+    <ol class="notes" role="list" style="border-top: 1px solid var(--line)">
       {%- for h in p.highlights %}
-      <li class="note" style="--r:{{ [-2.5, 1.8, -1.2, 2.4][loop.index0 % 4] }}deg">{{ h }}</li>
+      <li><span class="mono">{{ loop.index | pad2 }}</span><span>{{ h }}</span></li>
       {%- endfor %}
-    </ul>
+    </ol>
   </section>
 
-  <nav class="next" aria-label="Next project" data-next>
-    <a class="next-link" href="/work/{{ nxt.slug }}" data-cursor-text="Next" data-next-link>
-      <span class="next-fill" aria-hidden="true" data-next-fill></span>
-      <span class="wrap next-in">
-        <span class="label">Next project</span>
-        <span class="next-title">{{ nxt.title }}<span class="next-ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="next-ring-bg" cx="50" cy="50" r="46"/><circle class="next-ring-fg" cx="50" cy="50" r="46" pathLength="1" data-next-ring/></svg>{{ icon('arrow-r') }}</span></span>
-        <span class="next-sum">{{ nxt.summary }}</span>
-        <span class="next-hint" data-next-hint><span class="hand">keep scrolling to open it</span></span>
-      </span>
+  <nav class="next" aria-label="Next project" data-tone="brand" data-next>
+    <a class="wrap next-link" href="/work/{{ nxt.slug }}" data-next-link data-cursor="Next">
+      <span class="mono">(Next project)</span>
+      <span class="next-title display">{{ nxt.title }}</span>
+      <span class="mono" style="max-width: 46ch; text-transform: none; letter-spacing: 0; font: 400 1.1rem/1.45 var(--f-sans)">{{ nxt.summary }}</span>
+      <span class="next-bar" aria-hidden="true"><span></span></span>
+      <span class="mono next-hint" aria-hidden="true">Keep scrolling to open</span>
+      <span class="next-img" aria-hidden="true"><img src="{{ nxt.image }}" alt="" width="1440" height="900" loading="lazy"></span>
     </a>
   </nav>
 </article>

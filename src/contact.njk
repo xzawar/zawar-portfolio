@@ -1,65 +1,48 @@
 ---
 layout: layouts/base.njk
 title: Contact
-description: "Hire Zawar for a web, mobile or AI project, or for a full-time developer role."
+description: "Hire Zawar for a web, Android or AI project, or for a full-time developer role."
 bodyClass: page-contact
 permalink: /contact/
+hideCta: true
 ---
-{%- from "partials/icons.njk" import icon -%}
-<section class="page-hero wrap contact-hero">
-  <p class="label"><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
-  <h1 class="display" data-rise>Let’s build <span class="stk stk-blue" style="--r:-2.5deg">something</span>.</h1>
-  <p class="lead">Tell me what you’re making or who you’re hiring for. I read everything and reply as soon as I can.</p>
-  {% doodle "bubble", "ph-doodle" %}
+<section class="wrap phead">
+  <div class="phead-meta mono"><span>(Contact)</span><span><span class="live" style="display:inline-block; margin-right: 8px"></span>{{ site.availability }}</span></div>
+  <h1 class="hero-title" style="text-align:left" data-rise><span class="ln"><span class="ln-in">Let’s talk</span></span></h1>
+  <p class="lead muted" style="max-width: 38ch">Tell me what you’re building or who you’re hiring for. I read everything and reply as soon as I can.</p>
 </section>
 
-<section class="wrap contact-cards">
-  <article class="cc cc-blue" id="project">
-    <p class="kicker">For clients</p>
-    <h2 class="h2">I have a project</h2>
-    <p>A new app, a site that needs more life, or an idea that needs a plan. Send me:</p>
-    <ul class="cc-list" role="list">
-      <li>{% doodle "check", "", false %}What you’re building and who it’s for</li>
-      <li>{% doodle "check", "", false %}What exists already, if anything</li>
-      <li>{% doodle "check", "", false %}Your timeline and a rough budget</li>
-    </ul>
-    {%- if site.email %}
-    <a class="btn btn-white" href="mailto:{{ site.email }}?subject=Project%20enquiry" data-magnet><span>Email me about a project</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
-    {%- else %}
-    <a class="btn btn-white" href="{{ site.github }}" target="_blank" rel="noopener me" data-magnet>{{ icon('github') }}<span>Find me on GitHub</span></a>
-    {%- endif %}
-    {% doodle "browser", "cc-doodle" %}
-  </article>
-  <article class="cc cc-ink" id="hiring">
-    <p class="kicker">For companies</p>
-    <h2 class="h2">I’m hiring</h2>
-    <p>Looking for a full-stack developer who can own a feature from the database to the UI? Send me:</p>
-    <ul class="cc-list" role="list">
-      <li>{% doodle "check", "", false %}The role and the team</li>
-      <li>{% doodle "check", "", false %}Remote, hybrid or on-site</li>
-      <li>{% doodle "check", "", false %}What the first few months would look like</li>
-    </ul>
-    <div class="btn-row">
-      {%- if site.email %}<a class="btn btn-blue" href="mailto:{{ site.email }}?subject=Role%20for%20{{ site.name }}" data-magnet><span>Email me about a role</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>{% else %}<a class="btn btn-blue" href="{{ site.github }}" target="_blank" rel="noopener me" data-magnet>{{ icon('github') }}<span>Find me on GitHub</span></a>{% endif %}
-      {%- if site.cv %}<a class="btn btn-ghost-white" href="{{ site.cv }}" target="_blank" rel="noopener">{{ icon('doc') }}<span>Download my CV</span></a>{% endif %}
-    </div>
-    {% doodle "cap", "cc-doodle" %}
-  </article>
+<section class="wrap">
+  <div class="cboxes">
+    <article class="cbox brand" id="project" data-tone="brand">
+      <p class="mono">For clients</p>
+      <h2 class="h-l">I have a project</h2>
+      <p>A new app, a product that needs a second pair of hands, or an idea that needs a plan. Send me:</p>
+      <ul role="list"><li>What you’re building and who it’s for</li><li>What exists already, if anything</li><li>Your timeline and a rough budget</li></ul>
+      <div>{% if site.email %}<a class="pill pill-light" href="mailto:{{ site.email }}?subject=Project%20enquiry" data-magnet><span>Email me about a project</span><span class="arr" aria-hidden="true">→</span></a>{% else %}<a class="pill pill-light" href="{{ site.github }}" target="_blank" rel="noopener me" data-magnet><span>Find me on GitHub</span><span class="arr" aria-hidden="true">↗</span></a>{% endif %}</div>
+    </article>
+    <article class="cbox" id="hiring">
+      <p class="mono muted">For companies</p>
+      <h2 class="h-l">I’m hiring</h2>
+      <p>Looking for a full-stack developer who can own a feature from the database to the interface? Send me:</p>
+      <ul role="list"><li>The role and the team</li><li>Remote, hybrid or on-site</li><li>What the first few months would look like</li></ul>
+      <div style="display:flex; gap: 10px; flex-wrap: wrap">{% if site.email %}<a class="pill" href="mailto:{{ site.email }}?subject=Role%20for%20{{ site.name }}" data-magnet><span>Email me about a role</span><span class="arr" aria-hidden="true">→</span></a>{% else %}<a class="pill" href="{{ site.github }}" target="_blank" rel="noopener me" data-magnet><span>Find me on GitHub</span><span class="arr" aria-hidden="true">↗</span></a>{% endif %}{% if site.cv %}<a class="pill pill-ghost" href="{{ site.cv }}" target="_blank" rel="noopener"><span>Download CV</span><span class="arr" aria-hidden="true">↓</span></a>{% endif %}</div>
+    </article>
+  </div>
 </section>
 
-<section class="wrap channels">
-  <h2 class="h3">Find me here</h2>
-  <ul class="ch-list" role="list">
+<section class="wrap sec" style="padding-bottom: clamp(30px, 4vw, 60px)">
+  <div class="chans">
     {%- if site.email %}
-    <li class="chn"><span class="chn-ico">{{ icon('mail') }}</span><span class="chn-k">Email</span><a class="chn-v" href="mailto:{{ site.email }}">{{ site.email }}</a><button class="copy" type="button" data-copy="{{ site.email }}">{{ icon('copy') }}<span>Copy</span></button></li>
+    <div class="chan"><span class="mono muted">Email</span><a class="h-m" href="mailto:{{ site.email }}">{{ site.email }}</a><button class="copy" type="button" data-copy="{{ site.email }}"><span data-copy-label>Copy</span></button></div>
     {%- endif %}
     {%- if site.phone %}
-    <li class="chn"><span class="chn-ico">{{ icon('phone') }}</span><span class="chn-k">Phone</span><a class="chn-v" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a><button class="copy" type="button" data-copy="{{ site.phone }}">{{ icon('copy') }}<span>Copy</span></button></li>
+    <div class="chan"><span class="mono muted">Phone</span><a class="h-m" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a><button class="copy" type="button" data-copy="{{ site.phone }}"><span data-copy-label>Copy</span></button></div>
     {%- endif %}
-    <li class="chn"><span class="chn-ico">{{ icon('github') }}</span><span class="chn-k">GitHub</span><a class="chn-v" href="{{ site.github }}" target="_blank" rel="noopener me">github.com/{{ site.githubHandle }}</a><span class="round-arrow" aria-hidden="true">{{ icon('arrow-ur') }}</span></li>
+    <div class="chan"><span class="mono muted">GitHub</span><a class="h-m" href="{{ site.github }}" target="_blank" rel="noopener me">github.com/{{ site.githubHandle }}</a><span class="mono" aria-hidden="true">↗</span></div>
     {%- if site.linkedin %}
-    <li class="chn"><span class="chn-ico">{{ icon('linkedin') }}</span><span class="chn-k">LinkedIn</span><a class="chn-v" href="{{ site.linkedin }}" target="_blank" rel="noopener me">{{ site.linkedin | host }}</a><span class="round-arrow" aria-hidden="true">{{ icon('arrow-ur') }}</span></li>
+    <div class="chan"><span class="mono muted">LinkedIn</span><a class="h-m" href="{{ site.linkedin }}" target="_blank" rel="noopener me">{{ site.linkedin | host }}</a><span class="mono" aria-hidden="true">↗</span></div>
     {%- endif %}
-    <li class="chn"><span class="chn-ico">{{ icon('pin') }}</span><span class="chn-k">Based in</span><span class="chn-v">{{ site.location }}</span><span class="chn-time"><span data-clock data-tz="{{ site.timezone }}"></span> there now</span></li>
-  </ul>
+    <div class="chan"><span class="mono muted">Based in</span><span class="h-m">{{ site.location }}</span><span class="mono muted"><span data-clock data-tz="{{ site.timezone }}">--:--</span> there now</span></div>
+  </div>
 </section>

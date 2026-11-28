@@ -1,20 +1,16 @@
-{%- from "partials/icons.njk" import icon -%}
 <div class="menu" id="menu" data-menu inert aria-label="Menu">
-  <div class="menu-in">
-    <nav class="menu-nav" aria-label="Menu">
-      <a href="/"><span>Home</span></a>
-      {%- for n in site.nav %}<a href="{{ n.url }}"><span>{{ n.label }}</span></a>{% endfor %}
-    </nav>
-    <div class="menu-foot">
-      <p class="menu-status"><span class="live-dot" aria-hidden="true"></span>{{ site.availability }}</p>
-      <div class="menu-links">
-        {%- if site.email %}<a href="mailto:{{ site.email }}">{{ icon('mail') }}<span>{{ site.email }}</span></a>{% endif %}
-        <a href="{{ site.github }}" rel="noopener me" target="_blank">{{ icon('github') }}<span>GitHub</span></a>
-        {%- if site.linkedin %}<a href="{{ site.linkedin }}" rel="noopener me" target="_blank">{{ icon('linkedin') }}<span>LinkedIn</span></a>{% endif %}
-      </div>
-    </div>
-    {% doodle "squiggle", "menu-doodle m1" %}
-    {% doodle "star", "menu-doodle m2" %}
-    {% doodle "spiral", "menu-doodle m3" %}
+  <nav class="menu-nav" aria-label="Menu">
+    {%- set links = [['/', 'Home', projects[0].image], ['/work', 'Work', projects[1].image], ['/about', 'About', projects[3].image], ['/contact', 'Contact', projects[2].image]] %}
+    {%- for l in links %}
+    <a href="{{ l[0] }}" data-peek-src="{{ l[2] }}"><span class="h-xl">{{ l[1] }}</span>{% if l[1] == 'Work' %}<sup>({{ projects.length | pad2 }})</sup>{% endif %}</a>
+    {%- endfor %}
+  </nav>
+  <div class="menu-peek" aria-hidden="true" data-menu-peek>{% for l in links %}<img src="{{ l[2] }}" alt="" data-src="{{ l[2] }}" loading="lazy">{% endfor %}</div>
+  <div class="menu-foot">
+    <a href="{{ site.github }}" target="_blank" rel="noopener me">GitHub ↗</a>
+    {%- if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener me">LinkedIn ↗</a>{% endif %}
+    {%- if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+    <button type="button" data-mode-toggle><span data-mode-label>Dark mode</span></button>
+    <span>{{ site.city }}, PK · <span data-clock data-tz="{{ site.timezone }}">--:--</span></span>
   </div>
 </div>

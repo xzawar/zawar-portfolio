@@ -1,70 +1,64 @@
 ---
 layout: layouts/base.njk
 title: About
-description: "Zawar is a full-stack developer in Lahore who designs and builds web apps, mobile apps, offline tools and AI features, end to end."
+description: "Zawar is a full-stack developer in Lahore who designs and builds web apps, Android apps, offline software and AI features, end to end."
 bodyClass: page-about
 permalink: /about/
 ---
-{%- from "partials/icons.njk" import icon -%}
-<section class="page-hero about-hero wrap">
-  <div class="about-hero-copy">
-    <p class="label"><span class="dot" aria-hidden="true"></span>About</p>
-    <h1 class="display" data-rise>Hi, I’m <span class="stk stk-blue" style="--r:-3deg">{{ site.name }}</span>.</h1>
-    <p class="lead">I’m a {{ site.role | lower }} in {{ site.city }}. I like taking an idea all the way: a short written plan, a database that keeps people’s data safe, an interface that feels obvious, and a deploy that just works.</p>
-  </div>
-  <div class="monogram" aria-hidden="true" data-idcard>
-    <span class="mono-letter">{{ site.name | first | upper }}</span>
-    {% doodle "circle", "mono-ring" %}
-    {% doodle "sparkles", "mono-spark" %}
-    <span class="mono-tag t1">builds</span>
-    <span class="mono-tag t2">ships</span>
-    <span class="mono-tag t3">explains</span>
-  </div>
-</section>
-
-<section class="wrap about-story">
-  <div class="story-col">
-    <p class="story-big" data-fill>I like building for real people with small, stubborn problems. A shopkeeper who can’t count on the internet. A school buried in registers and fee slips. Someone who keeps forgetting to water the tulsi on the balcony.</p>
-  </div>
-  <div class="story-col story-small">
-    <p>So far that has meant a multi-tenant school platform with its own Android app, a fully offline point-of-sale for Windows, a plant care app with an AI assistant and a walkable 3D home, a marketplace for local services, and the website for KeyKraft.</p>
-    <p>I work across the whole stack. On the front end that’s React, Next.js and a lot of careful CSS and GSAP. Underneath it’s Node.js, PostgreSQL, Prisma and Supabase, plus Java and SQLite when software has to live on a shop’s own computer.</p>
-    <p>I’m open to freelance projects and to a full-time role on a team that cares about building things properly.</p>
-    <div class="btn-row">
-      <a class="btn btn-blue" href="/contact" data-magnet><span>Get in touch</span><span class="btn-dot">{{ icon('arrow-ur') }}</span></a>
-      {%- if site.cv %}<a class="btn btn-ghost" href="{{ site.cv }}" target="_blank" rel="noopener">{{ icon('doc') }}<span>Download my CV</span></a>{% endif %}
-    </div>
+{%- set steps = [
+  ['plan before code', 'A short written spec and a plan first. Open questions get written down with a sensible default, so nobody waits on me.'],
+  ['build end to end', 'Database, API, web, Android and deploy. One person who knows every layer, so nothing gets lost between them.'],
+  ['keep data safe', 'Row-level security, scoped sessions, rate limits and safe exports go in from the first commit, not at the end.'],
+  ['finish properly', 'Clear words, readable contrast, reduced-motion support and fast pages. The last details are part of the job.']
+] -%}
+{%- set tools = [
+  ['Frontend', ['TypeScript', 'React', 'Next.js', 'Eleventy', 'GSAP', 'HTML & CSS']],
+  ['Backend & data', ['Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'PostGIS', 'Redis', 'Supabase', 'Firebase']],
+  ['Mobile & desktop', ['React Native', 'Expo', 'Android', 'Java', 'SQLite', 'PWA']],
+  ['AI', ['Claude API', 'Anthropic SDK', 'Streaming chat', 'AI coding agents']],
+  ['Shipping', ['Vercel', 'Docker', 'GitHub Actions', 'Sentry', 'Inno Setup']]
+] -%}
+<section class="wrap phead">
+  <div class="phead-meta mono"><span>(About)</span><span>{{ site.location }}</span></div>
+  <h1 class="h-xl" data-rise><span class="ln"><span class="ln-in">Hi, I’m</span></span><span class="ln"><span class="ln-in">{{ site.name }}.</span></span></h1>
+  <div class="phead-row">
+    <p class="lead">I’m a {{ site.role | lower }} in {{ site.city }}. I take products from a blank page to production: the data model, the API, the web and Android apps, and the last detail of the interface.</p>
+    <dl class="now mono">
+      <div><dt>Based in</dt><dd>{{ site.location }}</dd></div>
+      <div><dt>Local time</dt><dd data-clock data-tz="{{ site.timezone }}" data-seconds>--:--</dd></div>
+      <div><dt>Status</dt><dd>{{ site.availability }}</dd></div>
+      <div><dt>Focus</dt><dd>Web · Android · AI · Offline</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="pile-sec" data-pile-sec>
-  <div class="wrap pile-head">
-    <p class="label"><span class="dot" aria-hidden="true"></span>The pile</p>
-    <h2 class="h2" data-rise>Things on my <span class="stk stk-blue" style="--r:-2deg">desk</span></h2>
-    <p class="lead">Grab a card and throw it around. Click one to open the project.</p>
-  </div>
-  <div class="pile" data-pile>
-    {%- for p in projects %}
-    <a class="pile-card" href="/work/{{ p.slug }}" style="--r:{{ [-8, 5, -3, 9, -6, 3][loop.index0 % 6] }}deg;--x:{{ [4, 22, 40, 58, 14, 48][loop.index0 % 6] }}%;--y:{{ [8, 2, 12, 4, 40, 36][loop.index0 % 6] }}%" data-pile-card data-cursor-text="Drag">
-      <img src="{{ p.img.desktop if p.img else p.cover }}" alt="{{ p.title }}" width="1440" height="900" loading="lazy" decoding="async" draggable="false">
-      <span class="pile-cap"><b>{{ p.title }}</b><span>{{ p.kind }}</span></span>
-    </a>
-    {%- endfor %}
-    <p class="hand pile-hint" aria-hidden="true">yes, you can throw them</p>
+<section class="statement" data-tone="brand">
+  <div class="wrap">
+    <p class="mono">(Story)</p>
+    <p class="st-text" data-reveal><b>I like building for real people with stubborn problems.</b> /A shopkeeper who can’t count on the internet. A school buried in registers and fee slips. Someone who keeps forgetting to water the plants. Underneath it can be as clever as it needs to be. On the surface it should just work.</p>
   </div>
 </section>
 
-<section class="wrap principles">
+<section class="wrap sec">
   <div class="sec-head">
-    <p class="label"><span class="dot" aria-hidden="true"></span>How I work</p>
-    <h2 class="h2" data-rise>A few <span class="u-word">habits{% doodle "underline", "u-doodle" %}</span></h2>
+    <h2 class="h-xl" data-rise><span class="ln"><span class="ln-in">How I work</span></span></h2>
+    <span class="mono muted">Four habits</span>
   </div>
-  <ul class="pr-grid" role="list">
-    <li class="pr" style="--r:-1.5deg">{% doodle "loop", "", false %}<h3 class="h4">Plan first, then build</h3><p>A short spec and a plan before the code. Open questions get written down with a sensible default, so nobody waits on me.</p></li>
-    <li class="pr" style="--r:1.2deg">{% doodle "brackets", "", false %}<h3 class="h4">Security isn’t a phase</h3><p>Row-level security, scoped sessions, rate limits and safe exports go in from the first commit.</p></li>
-    <li class="pr" style="--r:-.8deg">{% doodle "cloud", "", false %}<h3 class="h4">Assume the internet is flaky</h3><p>Offline registers, local databases and daily backups. Software should keep working when the signal doesn’t.</p></li>
-    <li class="pr" style="--r:1.6deg">{% doodle "heart", "", false %}<h3 class="h4">Plain words, nice details</h3><p>Clear labels, readable contrast, reduced-motion support, and a few doodles to make people smile.</p></li>
-  </ul>
+  <ol class="steps" role="list">
+    {%- for s in steps %}
+    <li class="step"><span class="step-n">{{ loop.index | pad2 }}</span><div><h3><span class="sl">/</span>{{ s[0] }}</h3><p>{{ s[1] }}</p></div></li>
+    {%- endfor %}
+  </ol>
 </section>
 
-{% include "partials/toolbox.njk" %}
+<section class="wrap" style="padding-bottom: clamp(40px, 6vw, 80px)">
+  <div class="sec-head">
+    <h2 class="h-xl" data-rise><span class="ln"><span class="ln-in">Toolbox</span></span></h2>
+    {%- if site.cv %}<a class="arrow-link" href="{{ site.cv }}" target="_blank" rel="noopener"><span>Download CV</span><span class="arr" aria-hidden="true">↓</span></a>{% endif %}
+  </div>
+  <div class="tools">
+    {%- for t in tools %}
+    <div><h3 class="mono">{{ t[0] }}</h3><ul role="list">{% for i in t[1] %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    {%- endfor %}
+  </div>
+</section>
