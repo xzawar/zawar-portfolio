@@ -4,15 +4,15 @@ bodyClass: page-home
 permalink: /
 ---
 {%- set cloud = [
-  { img: '/assets/img/work/edusaas-desktop.jpg', slug: 'edusaas', x: '2%', y: '17%', w: 'clamp(150px, 13vw, 260px)', d: 0.6 },
-  { img: '/assets/img/work/keykraft-desktop.jpg', slug: 'keykraft', x: '84%', y: '13%', w: 'clamp(150px, 13vw, 260px)', d: 0.8 },
-  { img: '/assets/img/work/smart-billing-pro-cover.jpg', slug: 'smart-billing-pro', x: '4%', y: '64%', w: 'clamp(130px, 12vw, 240px)', d: 1 },
-  { img: '/assets/img/work/one-click-cover.jpg', slug: 'one-click', x: '81%', y: '62%', w: 'clamp(140px, 14vw, 270px)', d: 0.9 },
-  { img: '/assets/img/work/sproutly-mobile.jpg', slug: 'sproutly', x: '15%', y: '39%', w: 'clamp(56px, 5.4vw, 104px)', d: 1.3, tall: true, opt: true },
-  { img: '/assets/img/work/edusaas-mobile.jpg', slug: 'edusaas', x: '78%', y: '35%', w: 'clamp(52px, 5vw, 96px)', d: 1.5, tall: true, opt: true },
+  { img: '/assets/img/work/edusaas-desktop.jpg', slug: 'edusaas', x: '2%', y: '15%', w: 'clamp(150px, 13vw, 260px)', d: 0.6 },
+  { img: '/assets/img/work/keykraft-desktop.jpg', slug: 'keykraft', x: '84%', y: '12%', w: 'clamp(150px, 13vw, 260px)', d: 0.8 },
+  { img: '/assets/img/work/smart-billing-pro-cover.jpg', slug: 'smart-billing-pro', x: '3%', y: '50%', w: 'clamp(130px, 12vw, 240px)', d: 1 },
+  { img: '/assets/img/work/one-click-cover.jpg', slug: 'one-click', x: '81%', y: '47%', w: 'clamp(140px, 14vw, 270px)', d: 0.9 },
+  { img: '/assets/img/work/sproutly-mobile.jpg', slug: 'sproutly', x: '15%', y: '31%', w: 'clamp(56px, 5.4vw, 104px)', d: 1.3, tall: true, opt: true },
+  { img: '/assets/img/work/edusaas-mobile.jpg', slug: 'edusaas', x: '77%', y: '27%', w: 'clamp(52px, 5vw, 96px)', d: 1.5, tall: true, opt: true },
   { img: '/assets/img/work/support-chat-cover.jpg', slug: 'support-chat', x: '29%', y: '6%', w: 'clamp(100px, 9vw, 180px)', d: 1.2, opt: true },
-  { img: '/assets/img/work/sproutly-home3d.jpg', slug: 'sproutly', x: '63%', y: '79%', w: 'clamp(110px, 10vw, 200px)', d: 1.1, opt: true },
-  { img: '/assets/img/work/keykraft-ai.jpg', slug: 'keykraft', x: '22%', y: '81%', w: 'clamp(100px, 9vw, 180px)', d: 1.4, opt: true }
+  { img: '/assets/img/work/sproutly-home3d.jpg', slug: 'sproutly', x: '61%', y: '5%', w: 'clamp(110px, 10vw, 200px)', d: 1.1, opt: true },
+  { img: '/assets/img/work/keykraft-ai.jpg', slug: 'keykraft', x: '86%', y: '77%', w: 'clamp(100px, 9vw, 180px)', d: 1.4, opt: true }
 ] -%}
 {%- set services = [
   ['Web apps & SaaS', 'Dashboards, portals and multi-tenant platforms · Next.js, Node, PostgreSQL'],
@@ -22,12 +22,23 @@ permalink: /
   ['Websites', 'Fast marketing sites with considered motion · Eleventy, GSAP']
 ] -%}
 
-<section class="hero" data-hero>
+<section class="hero" data-hero data-tone="brand">
+  <div class="sky" aria-hidden="true">
+    <div class="sky-clouds"></div>
+    <div class="sky-flash" data-flash></div>
+    <div class="trees trees-far"></div>
+    <div class="fog fog-back"></div>
+    <div class="trees trees-near"></div>
+    <div class="floor" data-floor></div>
+    <div class="fog fog-front"></div>
+    <div class="sky-grain"></div>
+  </div>
   <div class="cloud" data-cloud>
     {%- for c in cloud %}
     <a class="cloud-card{% if c.tall %} tall{% endif %}{% if c.opt %} opt{% endif %}" href="/work/{{ c.slug }}" style="--x:{{ c.x }};--y:{{ c.y }};--w:{{ c.w }}" data-depth="{{ c.d }}" data-cursor="View" tabindex="-1" aria-hidden="true"><img src="{{ c.img }}" alt="" width="1440" height="900" fetchpriority="{{ 'high' if loop.index < 5 else 'low' }}"></a>
     {%- endfor %}
   </div>
+  <canvas class="rain" data-rain="splash" aria-hidden="true"></canvas>
   <h1 class="hero-title">
     <span class="ln"><span class="ln-in">I build</span></span>
     <span class="ln"><span class="ln-in">reliable</span></span>
@@ -37,6 +48,7 @@ permalink: /
 </section>
 
 <section class="statement" data-tone="brand">
+  <canvas class="rain" data-rain="light" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="mono">(About)</p>
     <p class="st-text" data-reveal><b>I help businesses and teams turn rough ideas into dependable products.</b> /Web apps that stay fast as they grow, Android apps that keep working offline, and AI features people actually use. Planned properly, built end to end, finished with care.</p>
