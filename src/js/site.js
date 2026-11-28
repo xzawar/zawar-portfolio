@@ -34,13 +34,12 @@
     else if (target && target.scrollIntoView) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  /* ---------- dark mode ---------- */
+  /* ---------- night by default; the button switches to the overcast (light) mode and back ---------- */
   function theme() {
-    var isDark = function () { return doc.getAttribute('data-theme') === 'dark'; };
+    var isDark = function () { return doc.getAttribute('data-theme') !== 'light'; };
     function label() {
       var d = isDark();
       $$('[data-mode-label]').forEach(function (l) { l.textContent = d ? 'Light mode' : 'Dark mode'; });
-      $$('[data-mode-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(d)); });
     }
     label();
     $$('[data-mode-toggle]').forEach(function (b) {
@@ -84,7 +83,7 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---------- top bar: hide on the way down, invert over blue sections; progress line ---------- */
+  /* ---------- top bar: hide on the way down, go light over storm sections; progress line ---------- */
   function chrome() {
     var bar = $('[data-bar]'), prog = $('[data-progress]'), last = window.scrollY;
     var brands = function () { return $$('[data-tone="brand"]'); };
@@ -169,6 +168,121 @@
     });
   }
 
+  /* ---------- storm: rain on canvases, wind that follows the pointer, rare soft lightning ---------- */
+  function storm() {
+    var rains = $$('canvas[data-rain]').map(makeRain).filter(Boolean);
+    if (!rains.length) return;
+    var wind = 0, windTo = 0, running = false, last = 0;
+    // three depths of rain: far drops are short and faint, near ones long and bright
+    var tones = [[186, 208, 220, .15, .7], [198, 218, 228, .23, 1], [214, 230, 238, .33, 1.3]];
+    if (fine && !reduce) on(window, 'mousemove', function (e) { windTo = (e.clientX / window.innerWidth - .5) * .34; }, { passive: true });
+
+    function makeRain(cv) {
+      var ctx = cv.getContext ? cv.getContext('2d') : null; if (!ctx) return null;
+      var host = cv.parentElement, mode = cv.getAttribute('data-rain');
+      return { cv: cv, ctx: ctx, host: host, splash: mode === 'splash', soft: mode === 'light', floor: $('[data-floor]', host), w: 0, h: 0, dpr: 0, horizon: 0, drops: [], ripples: [], visible: false, dirty: true, boost: 0 };
+    }
+    function reset(r, d, initial) {
+      var z = Math.pow(Math.random(), 1.5);
+      d.z = z; d.len = 9 + z * 26; d.v = 650 + z * 1150; d.b = z < .34 ? 0 : z < .7 ? 1 : 2;
+      d.x = Math.random() * (r.w + 240) - 120;
+      // on a floor, far drops land near the horizon and near ones close to the viewer
+      d.land = r.splash ? r.horizon + (r.h - r.horizon) * (.06 + .94 * z) * (.88 + .12 * Math.random()) : r.h + d.len;
+      d.y = initial ? Math.random() * (d.land + d.len) - d.len : -d.len - Math.random() * r.h * .25;
+      return d;
+    }
+    function size(r) {
+      var w = r.host.clientWidth, h = r.host.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (!w || !h) return false;
+      if (w === r.w && h === r.h && dpr === r.dpr) return true;
+      r.w = w; r.h = h; r.dpr = dpr;
+      r.cv.width = Math.round(w * dpr); r.cv.height = Math.round(h * dpr);
+      r.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); r.ctx.lineCap = 'round';
+      r.horizon = r.splash ? (r.floor ? r.floor.offsetTop : h * .8) : h;
+      var n = Math.round(Math.max(48, Math.min(r.soft ? 140 : 240, w * h / (r.soft ? 11000 : 6200))));
+      r.drops = []; r.ripples = [];
+      for (var i = 0; i < n; i++) r.drops.push(reset(r, {}, true));
+      if (reduce) draw(r, -.06); // a still frame of rain, no motion
+      return true;
+    }
+    function draw(r, slant) {
+      var ctx = r.ctx, k = (r.soft ? .75 : 1) * (1 + r.boost * 1.3), b, i, d, t;
+      ctx.clearRect(0, 0, r.w, r.h);
+      for (b = 0; b < 3; b++) {
+        t = tones[b]; ctx.beginPath();
+        for (i = 0; i < r.drops.length; i++) { d = r.drops[i]; if (d.b === b) { ctx.moveTo(d.x - slant * d.len, d.y - d.len); ctx.lineTo(d.x, d.y); } }
+        ctx.strokeStyle = 'rgba(' + t[0] + ',' + t[1] + ',' + t[2] + ',' + Math.min(.8, t[3] * k).toFixed(3) + ')';
+        ctx.lineWidth = t[4]; ctx.stroke();
+      }
+      for (i = 0; i < r.ripples.length; i++) {
+        var p = r.ripples[i], q = p.t / p.life, rx = p.size * (1 - Math.pow(1 - q, 3));
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, rx * (.16 + p.z * .14), 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(200,220,230,' + ((1 - q) * (.22 + p.z * .22) * (1 + r.boost)).toFixed(3) + ')';
+        ctx.lineWidth = .8; ctx.stroke();
+      }
+    }
+    function step(r, dt, slant) {
+      // measure only after a resize, never every frame (keeps layout reads out of the loop)
+      if (r.dirty) { if (!size(r)) return; r.dirty = false; }
+      r.boost = Math.max(0, r.boost - dt * 1.8);
+      for (var i = 0; i < r.drops.length; i++) {
+        var d = r.drops[i];
+        d.y += d.v * dt; d.x += d.v * slant * dt;
+        if (d.x < -120) d.x += r.w + 240; else if (d.x > r.w + 120) d.x -= r.w + 240;
+        if (d.y >= d.land) {
+          if (r.splash && d.z > .22 && r.ripples.length < 80) r.ripples.push({ x: d.x, y: d.land, z: d.z, t: 0, life: .45 + d.z * .4, size: 3 + d.z * 17 });
+          reset(r, d, false);
+        }
+      }
+      for (var j = r.ripples.length - 1; j >= 0; j--) { r.ripples[j].t += dt; if (r.ripples[j].t >= r.ripples[j].life) r.ripples.splice(j, 1); }
+      draw(r, slant);
+    }
+    function frame(t) {
+      var dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
+      wind += (windTo + Math.sin(t / 6500) * .05 - wind) * .03;
+      var any = false;
+      for (var i = 0; i < rains.length; i++) if (rains[i].visible) { any = true; step(rains[i], dt, -.06 + wind); }
+      if (any && !document.hidden) requestAnimationFrame(frame); else running = false;
+    }
+    function kick() { if (running || reduce) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+
+    // only rain where it can be seen
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          rains.forEach(function (r) {
+            if (r.cv !== en.target) return;
+            r.visible = en.isIntersecting;
+            if (r.visible) { if (reduce) { if (r.dirty && size(r)) r.dirty = false; } else kick(); }
+          });
+        });
+      });
+      rains.forEach(function (r) { io.observe(r.cv); });
+    } else { rains.forEach(function (r) { r.visible = true; if (reduce && size(r)) r.dirty = false; }); kick(); }
+    on(document, 'visibilitychange', function () { if (!document.hidden) kick(); });
+    var resized = function (r) { r.dirty = true; if (reduce && r.visible && size(r)) r.dirty = false; };
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function (entries) { entries.forEach(function (en) { rains.forEach(function (r) { if (r.host === en.target) resized(r); }); }); });
+      rains.forEach(function (r) { ro.observe(r.host); });
+    } else on(window, 'resize', function () { rains.forEach(resized); });
+
+    // lightning: a soft glow behind the clouds every so often (kept well below flash-safety limits)
+    var flash = $('[data-flash]'), heroRain = null;
+    rains.forEach(function (r) { if (flash && r.host.contains(flash)) heroRain = r; });
+    if (flash && heroRain && !reduce && flash.animate) {
+      var strike = function () {
+        if (doc.classList.contains('has-intro')) { setTimeout(strike, 700); return; }
+        if (!document.hidden && heroRain.visible) {
+          flash.style.setProperty('--fx', (12 + Math.random() * 76).toFixed(1) + '%');
+          flash.animate([{ opacity: 0 }, { opacity: 1, offset: .06 }, { opacity: .15, offset: .2 }, { opacity: .7, offset: .3 }, { opacity: 0 }], { duration: 1200, easing: 'linear' });
+          heroRain.boost = 1;
+        }
+        setTimeout(strike, 8000 + Math.random() * 9000);
+      };
+      setTimeout(strike, 4200 + Math.random() * 1800);
+    }
+  }
+
   /* ---------- work page: filters, list/grid, floating preview ---------- */
   function workPage() {
     var scope = $('[data-filter-scope]'); if (!scope) return;
@@ -213,17 +327,18 @@
     }
   }
 
-  /* ---------- page transitions: a blue sheet with the destination's name ---------- */
+  /* ---------- page transitions: a storm sheet with the destination's name and a red line lighting up ---------- */
   function go(href, name) {
-    var pt = $('[data-pt]'), label = $('[data-pt-label]');
+    var pt = $('[data-pt]'), label = $('[data-pt-label]'), blade = $('[data-pt-blade]');
     if (!motionOK || !pt || going) { location.href = href; return; }
     going = true;
     try { sessionStorage.setItem('z-wipe', name); } catch (err) {}
     if (label) label.textContent = name;
-    g.timeline({ onComplete: function () { location.href = href; } })
+    var tl = g.timeline({ onComplete: function () { location.href = href; } })
       .fromTo(pt, { y: 0, yPercent: 100, visibility: 'visible' }, { yPercent: 0, duration: .85, ease: 'power4.inOut' })
-      .from(label, { yPercent: 60, opacity: 0, duration: .6, ease: 'power3.out' }, .45)
-      .to({}, { duration: .1 });
+      .from(label, { yPercent: 60, opacity: 0, duration: .6, ease: 'power3.out' }, .45);
+    if (blade) tl.fromTo(blade, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .55, ease: 'power3.inOut' }, .5);
+    tl.to({}, { duration: .1 });
   }
   function transitions() {
     on(window, 'pageshow', function (e) {
@@ -298,7 +413,7 @@
     var intro = $('[data-intro]'), pt = $('[data-pt]');
     if (doc.classList.contains('has-intro') && intro) {
       if (lenis) lenis.stop();
-      var count = $('[data-intro-count]', intro), cnt = { v: 0 };
+      var count = $('[data-intro-count]', intro), cnt = { v: 0 }, iblade = $('[data-intro-blade]', intro);
       var itl = g.timeline({ onComplete: function () { doc.classList.remove('has-intro'); g.set(intro, { clearProps: 'all' }); if (lenis) lenis.start(); scrolly(); ST.refresh(); } });
       itl
         .from($$('[data-intro-word] span', intro), { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .06 }, 0)
@@ -306,6 +421,11 @@
         .to($$('[data-intro-word] span', intro), { yPercent: -115, duration: .8, ease: 'power3.in', stagger: .04 }, 1.9)
         .to(intro, { yPercent: -100, duration: 1.1, ease: 'power4.inOut' }, 2.4)
         .add(function () { heroTl.play(); }, 2.85);
+      if (iblade) {
+        // the red line lights up under the name, then powers down to the right before the curtain lifts
+        itl.fromTo(iblade, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.3, ease: 'power3.inOut' }, .3)
+          .to(iblade, { scaleX: 0, transformOrigin: '100% 50%', duration: .55, ease: 'power3.in' }, 1.9);
+      }
       on(intro, 'click', function () { itl.timeScale(4); });
     } else if (doc.classList.contains('wiping') && pt) {
       g.set(pt, { y: 0, yPercent: 0, visibility: 'visible' });
@@ -424,6 +544,7 @@
 
   function init() {
     theme(); scramble(); clocks(); chrome(); menu(); cursor(); utilities(); cycler(); workPage(); transitions();
+    try { storm(); } catch (e) { if (window.console) console.error(e); }
     try { motion(); } catch (e) { finishCovers(); if (window.console) console.error(e); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

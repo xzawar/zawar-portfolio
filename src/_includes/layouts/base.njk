@@ -43,8 +43,7 @@
   <meta name="twitter:title" content="{{ pageTitle }}">
   <meta name="twitter:description" content="{{ desc }}">
   <meta name="twitter:image" content="{{ '/assets/og.png' | absUrl }}">
-  <meta name="theme-color" content="#E5E5E2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1215">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,10 +64,14 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="intro" aria-hidden="true" data-intro>
-    <p class="intro-word h-xl" data-intro-word>{% for ch in site.name | upper | list %}<span>{{ ch }}</span>{% endfor %}</p>
+    <canvas class="rain" data-rain></canvas>
+    <div class="intro-mid">
+      <p class="intro-word h-xl" data-intro-word>{% for ch in site.name | upper | list %}<span>{{ ch }}</span>{% endfor %}</p>
+      <span class="blade" data-intro-blade></span>
+    </div>
     <div class="intro-row"><span>{{ site.role }}</span><span data-intro-count>000</span></div>
   </div>
-  <div class="pt" aria-hidden="true" data-pt><p class="pt-label h-xl" data-pt-label></p></div>
+  <div class="pt" aria-hidden="true" data-pt><div class="pt-mid"><p class="pt-label h-xl" data-pt-label></p><span class="blade" data-pt-blade></span></div></div>
   <script>(function () { var l = document.querySelector('[data-pt-label]'); if (l && window.__wipe) l.textContent = window.__wipe; })();</script>
 
   <div class="progress" aria-hidden="true" data-progress></div>
